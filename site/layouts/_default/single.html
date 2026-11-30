@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $room := where site.Data.rooms "page" .Path }}
+{{- $isNote := in site.Params.mainSections .Type }}
+{{- $withToc := and (.Param "ShowToc") (gt (len .Fragments.Headings) 0) }}
+<article class="hq-entry{{ if $isNote }} hq-entry-note{{ end }}{{ if $withToc }} hq-entry-long{{ end }}">
+    <header class="hq-entry-head{{ if $room }} hq-room-head{{ end }}">
+        <div class="hq-shell">
+            {{ partial "hq-breadcrumbs.html" . }}
+            <div class="hq-heading-layout">
+                <div class="hq-heading-copy">
+                    <h1 class="hq-page-heading">{{ .Title }}</h1>
+                    {{- if $isNote }}
+                    <p class="hq-byline">
+                        {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time><span aria-hidden="true">·</span>{{ end }}
+                        {{ partial "author.html" . }}<span aria-hidden="true">·</span>{{ .ReadingTime }} min read
+                    </p>
+                    {{- else if or $room (eq .Path "/offers") }}
+                    <p class="hq-heading-deck">{{ if eq .Path "/offers" }}{{ .Description }}{{ else }}{{ .Params.summary }}{{ end }}</p>
+                    {{- end }}
+                </div>
+                {{- with $room }}
+                <div class="hq-room-finder" data-room="{{ (index . 0).key }}">
+                    {{ partial "hq-floor-plan.html" (dict "current" (index . 0).key) }}
+                    <nav class="hq-room-tabs" aria-label="Rooms">
+                        {{- range site.Data.rooms }}{{ $page := site.GetPage .page }}
+                        <a class="hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}"{{ if eq $page $ }} aria-current="page"{{ end }}><span>{{ .number }}</span> {{ .short }}</a>
+                        {{- end }}
+                    </nav>
+                </div>
+                {{- end }}
+            </div>
+        </div>
+    </header>
+    <div class="hq-shell hq-entry-body{{ if $withToc }} hq-reading-layout{{ end }}">
+        {{- if $withToc }}
+        <aside class="hq-reading-rail">
+            <details class="hq-contents" data-hq-contents{{ if .Param "TocOpen" }} open{{ end }}>
+                <summary>On this page</summary>
+                {{ .TableOfContents }}
+            </details>
+        </aside>
+        {{- end }}
+        <div class="hq-entry-flow">
+            {{- if $isNote }}
+            {{- with .Description }}<p class="hq-article-deck">{{ . }}</p>{{ end }}
+            {{- $hideCover := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+            {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $hideCover) }}
+            {{- end }}
+            {{ partial "hq-page-content.html" . }}
+            {{- if $isNote }}
+            {{- with .GetTerms "tags" }}
+            <nav class="hq-post-topics" aria-label="Article tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</nav>
+            {{- end }}
+            {{- if .Param "ShowPostNavLinks" }}{{ partial "post_nav_links.html" . }}{{ end }}
+            {{- if and site.Params.ShowShareButtons (ne .Params.disableShare true) }}{{ partial "share_icons.html" . }}{{ end }}
+            {{- end }}
+            {{- if $withToc }}<a class="hq-back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>{{ end }}
+        </div>
+    </div>
+</article>
+{{ end }}

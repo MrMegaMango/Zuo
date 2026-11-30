@@ -14,38 +14,43 @@
 }
 
 .hq-dir-layout {
-  --floor-quiet: #838b80;
-  --floor-paper: #1b1e1c;
-  --floor-wash: rgba(255, 121, 73, .085);
-  --studio-ink: var(--hq-orange);
-  --studio-label: var(--hq-accent);
-  --studio-fill: var(--floor-wash);
-  --lab-ink: var(--floor-quiet);
-  --lab-label: var(--hq-muted);
-  --lab-fill: transparent;
-  --office-ink: var(--floor-quiet);
-  --office-label: var(--hq-muted);
-  --office-fill: transparent;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 4.5vw, 4.5rem);
   align-items: stretch;
 }
 
-.hq-dir-layout:has(a.hq-floor-lab:is(:hover, :focus-visible)),
-.hq-dir-layout:has(a.hq-floor-office:is(:hover, :focus-visible)) {
+:is(.hq-dir-layout, .hq-room-finder) {
+  --floor-quiet: #838b80;
+  --floor-paper: #1b1e1c;
+  --floor-wash: rgba(255, 121, 73, .085);
   --studio-ink: var(--floor-quiet);
+  --lab-ink: var(--floor-quiet);
+  --office-ink: var(--floor-quiet);
   --studio-label: var(--hq-muted);
+  --lab-label: var(--hq-muted);
+  --office-label: var(--hq-muted);
   --studio-fill: transparent;
+  --lab-fill: transparent;
+  --office-fill: transparent;
 }
 
-.hq-dir-layout:has(a.hq-floor-lab:is(:hover, :focus-visible)) {
+:is(.hq-dir-layout, [data-room="studio"]):not(:has(a:is(:hover, :focus-visible))),
+:is(.hq-dir-layout, .hq-room-finder):has(a.hq-floor-studio:is(:hover, :focus-visible)) {
+  --studio-ink: var(--hq-orange);
+  --studio-label: var(--hq-accent);
+  --studio-fill: var(--floor-wash);
+}
+
+[data-room="lab"]:not(:has(a:is(:hover, :focus-visible))),
+:is(.hq-dir-layout, .hq-room-finder):has(a.hq-floor-lab:is(:hover, :focus-visible)) {
   --lab-ink: var(--hq-orange);
   --lab-label: var(--hq-accent);
   --lab-fill: var(--floor-wash);
 }
 
-.hq-dir-layout:has(a.hq-floor-office:is(:hover, :focus-visible)) {
+[data-room="office"]:not(:has(a:is(:hover, :focus-visible))),
+:is(.hq-dir-layout, .hq-room-finder):has(a.hq-floor-office:is(:hover, :focus-visible)) {
   --office-ink: var(--hq-orange);
   --office-label: var(--hq-accent);
   --office-fill: var(--floor-wash);

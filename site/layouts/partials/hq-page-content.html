@@ -1,0 +1,13 @@
+{{- $kind := "page" -}}
+{{- with .File }}{{ $kind = .ContentBaseName }}{{ end -}}
+{{- if eq .Section "posts" }}{{ $kind = "article" }}{{ end -}}
+{{- with .Content }}
+<div class="hq-content hq-content--{{ $kind }}">
+  {{- if $.Param "disableAnchoredHeadings" -}}
+    {{ . }}
+  {{- else -}}
+    {{- $body := partial "anchored_headings.html" . -}}
+    {{- replace $body `hidden class="anchor" aria-hidden="true"` `class="hq-permalink" aria-label="Link to this heading"` | safeHTML -}}
+  {{- end -}}
+</div>
+{{- end }}

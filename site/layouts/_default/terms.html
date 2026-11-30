@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $terms := .Data.Terms.Alphabetical -}}
+{{- $count := len $terms -}}
+{{- $unit := cond (eq $count 1) .Data.Singular .Data.Plural -}}
+<div class="hq-shell hq-archive">
+    {{ partial "hq-archive-header.html" (dict "page" . "count" $count "unit" $unit) }}
+    {{ if $terms }}
+    <ul class="hq-archive-terms">
+        {{ range $terms }}
+        <li>
+            <a href="{{ .Page.RelPermalink }}">
+                <span class="hq-archive-term-name">{{ .Page.LinkTitle }}</span>
+                <span class="hq-archive-term-count">{{ .Count }} {{ if eq .Count 1 }}entry{{ else }}entries{{ end }}</span>
+                <span class="hq-arrow" aria-hidden="true"></span>
+            </a>
+        </li>
+        {{ end }}
+    </ul>
+    {{ else }}
+    <p class="hq-archive-empty">No {{ .Data.Plural }} have been added yet.</p>
+    {{ end }}
+</div>
+{{ end }}

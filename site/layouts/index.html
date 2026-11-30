@@ -1,97 +1,35 @@
-<!doctype html>
-<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
-<head>
-    {{ partial "head.html" . }}
-    <script>
-        try {
-            const theme = localStorage.getItem("pref-theme");
-            if (theme === "light" || theme === "dark") document.documentElement.dataset.hqTheme = theme;
-        } catch {}
-    </script>
-    {{- $css := slice (resources.Get "css/hq.css") (resources.Get "css/hq-directory.css") | resources.Concat "css/headquarter.css" | minify | fingerprint }}
-    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-    <link rel="preload" href="{{ "fonts/space-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-    {{- $js := resources.Get "js/hq.js" | minify | fingerprint }}
-    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-</head>
-<body class="hq-page" id="top">
-    <a class="hq-skip" href="#main">Skip to content</a>
-    <header class="hq-header">
-        <div class="hq-shell hq-header-inner">
-            <a class="hq-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
-                <span class="hq-mark" aria-hidden="true"></span>{{ site.Title }}
-            </a>
-            {{- $nav := slice (dict "name" "Directory" "url" "#directory") (dict "name" "Engineering notes" "url" (relref . "/posts")) (dict "name" "Résumé" "url" (relref . "/resume")) }}
-            <nav class="hq-nav" aria-label="Main navigation">
-                {{ range $nav }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
-            </nav>
-            <div class="hq-header-tools">
-                <div class="hq-clock" hidden>
-                    <span class="hq-clock-face" aria-hidden="true"></span>
-                    <time data-hq-clock title="Pacific time"></time>
-                </div>
-                <button type="button" class="hq-theme" data-hq-theme-toggle aria-label="Change color theme" hidden>
-                    <span aria-hidden="true"></span>
-                </button>
-                <details class="hq-mobile-menu">
-                    <summary aria-label="Navigation menu"><span class="hq-menu-icon" aria-hidden="true"></span></summary>
-                    <nav aria-label="Mobile navigation">{{ range $nav }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</nav>
-                </details>
+{{ define "main" }}
+<section class="hq-hero" aria-labelledby="hq-title">
+    {{- $hero := resources.Get "images/hq-exterior.webp" }}
+    {{- $compact := $hero.Resize "1280x webp q84" }}
+    <img class="hq-hero-photo" src="{{ $hero.RelPermalink }}" srcset="{{ $compact.RelPermalink }} 1280w, {{ $hero.RelPermalink }} {{ $hero.Width }}w" sizes="(max-width: 1120px) 1120px, 100vw" width="{{ $hero.Width }}" height="{{ $hero.Height }}" fetchpriority="high" alt="">
+    <div class="hq-shell hq-hero-inner">
+        <div class="hq-hero-content">
+            <p class="hq-kicker"><span aria-hidden="true"></span>Office of Zuo Wang</p>
+            <h1 id="hq-title">Zuo <span>HeadQuarter</span></h1>
+            <p class="hq-intro">Software I build, AI systems I scale, and research into how people make decisions.</p>
+            <div class="hq-hero-actions">
+                <a class="hq-cta" href="#directory">Explore the directory <span class="hq-arrow hq-arrow-down" aria-hidden="true"></span></a>
+                <a class="hq-hero-secondary" href="{{ relref . "/consulting" }}#working-together">Get in touch <span class="hq-arrow" aria-hidden="true"></span></a>
             </div>
         </div>
-    </header>
-    <main id="main">
-        <section class="hq-hero" aria-labelledby="hq-title">
-            {{- $hero := resources.Get "images/hq-exterior.webp" }}
-            {{- $compact := $hero.Resize "1280x webp q84" }}
-            <img class="hq-hero-photo" src="{{ $hero.RelPermalink }}" srcset="{{ $compact.RelPermalink }} 1280w, {{ $hero.RelPermalink }} {{ $hero.Width }}w" sizes="(max-width: 1120px) 1120px, 100vw" width="{{ $hero.Width }}" height="{{ $hero.Height }}" fetchpriority="high" alt="">
-            <div class="hq-shell hq-hero-inner">
-                <div class="hq-hero-content">
-                    <p class="hq-kicker"><span aria-hidden="true"></span>Office of Zuo Wang</p>
-                    <h1 id="hq-title">Zuo <span>HeadQuarter</span></h1>
-                    <p class="hq-intro">Software I build, AI systems I scale, and research into how people make decisions.</p>
-                    <div class="hq-hero-actions">
-                        <a class="hq-cta" href="#directory">Explore the directory <span class="hq-arrow hq-arrow-down" aria-hidden="true"></span></a>
-                        <a class="hq-hero-secondary" href="{{ relref . "/consulting" }}#working-together">Get in touch <span class="hq-arrow" aria-hidden="true"></span></a>
-                    </div>
-                </div>
-                <a class="hq-photo-credit" href="https://commons.wikimedia.org/wiki/File:Geisel_Library_at_Night.jpg" aria-label="Photograph of Geisel Library, San Diego, by Gankbank789">
-                    <span class="hq-frame" aria-hidden="true"></span>Geisel Library, San Diego
-                </a>
-            </div>
-        </section>
-        {{ partial "hq-directory.html" . }}
-        <section class="hq-shell hq-notes" aria-labelledby="notes-title">
-            <div class="hq-section-heading">
-                <h2 id="notes-title">Engineering notes</h2>
-                <a class="hq-text-link" href="{{ relref . "/posts" }}">All posts <span class="hq-arrow" aria-hidden="true"></span></a>
-            </div>
-            {{- range first 3 (where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.hiddenInHomeList" "!=" true).ByDate.Reverse }}
-            <a class="hq-note-row" href="{{ .RelPermalink }}">
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
-                <span>{{ .Title }}</span>
-                <span class="hq-arrow" aria-hidden="true"></span>
-            </a>
-            {{- end }}
-        </section>
-    </main>
-    <footer class="hq-footer">
-        {{- with site.Params.homeInfoParams.Content }}
-        <details class="hq-shell hq-desk-note">
-            <summary>From Zuo’s desk</summary>
-            <div class="hq-desk-copy">{{ . | markdownify }}</div>
-        </details>
-        {{- end }}
-        <div class="hq-shell hq-footer-inner">
-            <a class="hq-foot-brand" href="#top"><span class="hq-mark" aria-hidden="true"></span>{{ site.Title }}</a>
-            <nav aria-label="Office links">
-                <a href="{{ relref . "/resume" }}">Résumé</a>
-                <a href="{{ relref . "/offers" }}">Job offer archive</a>
-                {{- range site.Params.socialIcons }}<a href="{{ .url }}">{{ index (dict "github" "GitHub" "linkedin" "LinkedIn" "instagram" "Instagram") .name | default .name }}</a>{{ end }}
-                {{- with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
-            </nav>
-        </div>
-    </footer>
-    {{ partial "extend_footer.html" . }}
-</body>
-</html>
+        <a class="hq-photo-credit" href="https://commons.wikimedia.org/wiki/File:Geisel_Library_at_Night.jpg" aria-label="Photograph of Geisel Library, San Diego, by Gankbank789">
+            <span class="hq-frame" aria-hidden="true"></span>Geisel Library, San Diego
+        </a>
+    </div>
+</section>
+{{ partial "hq-directory.html" . }}
+<section class="hq-shell hq-notes" aria-labelledby="notes-title">
+    <div class="hq-section-heading">
+        <h2 id="notes-title">Engineering notes</h2>
+        <a class="hq-text-link" href="{{ relref . "/posts" }}">All posts <span class="hq-arrow" aria-hidden="true"></span></a>
+    </div>
+    {{- range first 3 (where (where site.RegularPages "Type" "in" site.Params.mainSections) "Params.hiddenInHomeList" "!=" true).ByDate.Reverse }}
+    <a class="hq-note-row" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+        <span>{{ .Title }}</span>
+        <span class="hq-arrow" aria-hidden="true"></span>
+    </a>
+    {{- end }}
+</section>
+{{ end }}

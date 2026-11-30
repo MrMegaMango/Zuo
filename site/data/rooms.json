@@ -1,0 +1,23 @@
+[
+  {
+    "key": "studio",
+    "number": "01",
+    "page": "/projects",
+    "summary": "Apps for house hunting, car shopping, and piano practice.",
+    "short": "Studio"
+  },
+  {
+    "key": "lab",
+    "number": "02",
+    "page": "/research",
+    "summary": "Papers on cognitive modeling and behavioral biometrics.",
+    "short": "Lab"
+  },
+  {
+    "key": "office",
+    "number": "03",
+    "page": "/consulting",
+    "summary": "Architecture audits and performance work for production AI.",
+    "short": "Office"
+  }
+]

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="hq-shell hq-not-found">
+    {{ partial "hq-breadcrumbs.html" . }}
+    <div class="hq-not-found-content">
+        <p class="hq-not-found-code">Error 404</p>
+        <h1 class="hq-page-heading">Page not found</h1>
+        <a class="hq-cta" href="{{ site.Home.RelPermalink }}#directory">Back to the directory <span class="hq-arrow" aria-hidden="true"></span></a>
+    </div>
+</div>
+{{ end }}

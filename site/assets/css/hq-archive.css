@@ -1,0 +1,99 @@
+.hq-archive, .hq-not-found {
+    padding-block: clamp(18px, 2.4vw, 36px) clamp(60px, 9vw, 144px);
+}
+.hq-archive-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: clamp(34px, 5vw, 82px) 0 clamp(32px, 4vw, 60px);
+}
+.hq-archive .hq-page-heading, .hq-not-found .hq-page-heading {
+    overflow-wrap: anywhere;
+}
+.hq-archive-description, .hq-archive-intro { max-width: 60ch; color: var(--hq-muted); }
+.hq-archive-description { margin: .9em 0 0; }
+.hq-archive-intro { margin-bottom: 2rem; }
+.hq-archive-feed {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 7px 14px;
+    border: 1px solid var(--hq-line);
+    font-size: 14px;
+}
+.hq-archive-feed:hover { border-color: var(--hq-accent); }
+.hq-archive-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--hq-line);
+}
+.hq-archive-nav, .hq-archive-pages {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px clamp(14px, 2.1vw, 30px);
+}
+.hq-archive-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 15px;
+    color: var(--hq-muted);
+}
+.hq-archive-nav a:hover, .hq-archive-nav [aria-current] { color: var(--hq-text); }
+.hq-archive-nav a[aria-current] { border-bottom-color: var(--hq-accent); }
+.hq-archive-count, .hq-archive-meta, .hq-archive-term-count, .hq-archive-pages span, .hq-not-found-code {
+    color: var(--hq-muted);
+    font: 11px/1.6 var(--hq-mono);
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+.hq-archive-list, .hq-archive-terms { margin: 0; padding: 0; list-style: none; }
+.hq-archive-list > li, .hq-archive-terms > li { border-bottom: 1px solid var(--hq-line); }
+.hq-archive-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(130px, .26fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(20px, 4vw, 60px);
+    padding: clamp(23px, 3.4vw, 46px) 0;
+}
+.hq-archive-meta { display: grid; gap: 4px; padding-top: .35em; }
+.hq-archive-copy { padding-right: 40px; }
+.hq-archive-copy h2 { max-width: 29em; margin: 0; font-size: clamp(22px, 2.85vw, 42px); line-height: 1.12; font-weight: 550; letter-spacing: -.045em; }
+.hq-archive-copy p { max-width: 64ch; margin: .85em 0 0; color: var(--hq-muted); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; }
+.hq-archive-copy h2 a::before { position: absolute; inset: 0; content: ""; }
+.hq-archive-copy h2 .hq-arrow { position: absolute; top: clamp(29px, 3.8vw, 54px); right: 4px; }
+.hq-archive-entry:hover h2, .hq-archive-terms a:hover .hq-archive-term-name { color: var(--hq-accent); }
+.hq-archive-terms a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    align-items: center;
+    gap: clamp(15px, 3vw, 40px);
+    padding: 19px 3px 19px 0;
+}
+.hq-archive-term-name { font-size: clamp(21px, 2vw, 30px); line-height: 1.25; letter-spacing: -.035em; }
+.hq-archive-empty { padding: 30px 0; color: var(--hq-muted); }
+.hq-archive-pages { padding: 30px 0 0; }
+.hq-archive-pages a { text-decoration: underline; text-underline-offset: 4px; }
+.hq-not-found-content { padding-block: clamp(42px, 8vw, 105px); }
+.hq-not-found-code { margin: 0 0 16px; color: var(--hq-accent); }
+.hq-not-found-content .hq-page-heading { margin-bottom: 28px; }
+.hq-not-found-content .hq-cta { min-height: 44px; padding: 11px 16px; border-radius: 3px; background: var(--hq-orange); color: #211912; }
+.hq-not-found-content .hq-cta:hover { background: #ff9873; }
+@media (max-width: 650px) {
+    .hq-archive-entry { grid-template-columns: 1fr; gap: 10px; }
+    .hq-archive-meta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hq-archive-copy { padding-right: 28px; }
+    .hq-archive-copy h2 .hq-arrow { top: 53px; }
+    .hq-archive-heading { align-items: center; }
+}

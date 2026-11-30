@@ -1,0 +1,17 @@
+<footer class="hq-footer">
+    {{- if .IsHome }}{{ with site.Params.homeInfoParams.Content }}
+    <details class="hq-shell hq-desk-note">
+        <summary>From Zuo’s desk</summary>
+        <div class="hq-desk-copy">{{ . | markdownify }}</div>
+    </details>
+    {{- end }}{{ end }}
+    <div class="hq-shell hq-footer-inner">
+        <a class="hq-foot-brand" href="{{ if .IsHome }}#top{{ else }}{{ site.Home.RelPermalink }}{{ end }}"><span class="hq-mark" aria-hidden="true"></span>{{ site.Title }}</a>
+        <nav aria-label="Office links">
+            <a href="{{ relref . "/resume" }}">Résumé</a>
+            <a href="{{ relref . "/offers" }}">Job offer archive</a>
+            {{- range site.Params.socialIcons }}<a href="{{ .url }}">{{ index (dict "github" "GitHub" "linkedin" "LinkedIn" "instagram" "Instagram") .name | default .name }}</a>{{ end }}
+            {{- with or (.OutputFormats.Get "rss") (site.Home.OutputFormats.Get "rss") }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+        </nav>
+    </div>
+</footer>

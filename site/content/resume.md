@@ -1,18 +1,14 @@
 ---
-title: "Resume"
+title: "Résumé"
 url: "/resume"
 summary: "Zuo Wang's professional resume - Staff AI Backend Infra Engineer"
 ShowToc: true
 ShowBreadCrumbs: false
 ---
 
-<div class="download-button-top">
-<a href="/2026NovResumeZuo.pdf" class="custom-button download-btn-top" download>Download PDF</a>
-</div>
-
 <div class="resume-header">
 
-# Zuo Wang
+## Zuo Wang
 
 <p class="subtitle">Staff AI Engineer</p>
 
@@ -20,6 +16,10 @@ ShowBreadCrumbs: false
 amangoworks@gmail.com | +1-757-633-7384<br>
 San Diego, US (<a href="https://zuo-svelte.vercel.app/world-map" target="_blank">places I've lived</a>)
 </p>
+
+<div class="download-button-top">
+<a href="/2026NovResumeZuo.pdf" class="custom-button download-btn-top" download>Download PDF</a>
+</div>
 
 </div>
 
@@ -37,16 +37,14 @@ Staff-level AI and backend infrastructure engineer with 6 years of experience an
 
 ## Technical Expertise
 
-<div class="skills">
-
-**Languages & Frameworks:** Go, Python, TypeScript, JavaScript, Node.js, React, SvelteKit<br>
-**AI Engineering:** RAG, LLM workflow orchestration, document classification and extraction, structured outputs, model fallback and recovery, evaluation harnesses<br>
-**AI Platforms:** Claude Fable, Codex Astra, Gemini, vLLM, Vertex AI, Pinecone, Arize, LLM gateways<br>
-**APIs & Automation:** REST, gRPC, GraphQL, OAuth, webhooks, browser automation, regression testing<br>
-**Cloud & Infrastructure:** AWS, GCP, Kubernetes, Vercel<br>
-**Data & Observability:** PostgreSQL, Supabase, SQLite, MongoDB, Grafana
-
-</div>
+<dl class="skills">
+  <div><dt>Languages &amp; Frameworks</dt><dd>Go, Python, TypeScript, JavaScript, Node.js, React, SvelteKit</dd></div>
+  <div><dt>AI Engineering</dt><dd>RAG, LLM workflow orchestration, document classification and extraction, structured outputs, model fallback and recovery, evaluation harnesses</dd></div>
+  <div><dt>AI Platforms</dt><dd>Claude Fable, Codex Astra, Gemini, vLLM, Vertex AI, Pinecone, Arize, LLM gateways</dd></div>
+  <div><dt>APIs &amp; Automation</dt><dd>REST, gRPC, GraphQL, OAuth, webhooks, browser automation, regression testing</dd></div>
+  <div><dt>Cloud &amp; Infrastructure</dt><dd>AWS, GCP, Kubernetes, Vercel</dd></div>
+  <div><dt>Data &amp; Observability</dt><dd>PostgreSQL, Supabase, SQLite, MongoDB, Grafana</dd></div>
+</dl>
 
 ## Work Experience
 
@@ -173,14 +171,12 @@ Staff-level AI and backend infrastructure engineer with 6 years of experience an
 
 ## Interests
 
-<div class="interests">
-
-**Gaming:** built a gaming platform; top 0.3% League of Legends player<br>
-**Music:** guitarist with live concert experience; university carillon society<br>
-**Athletics:** stand-up paddleboarding, amateur boxing, 10+ pull-ups<br>
-**Hardware:** headphone amplifier, windshield-wiper controller, custom PC builds
-
-</div>
+<dl class="interests">
+  <div><dt>Gaming</dt><dd>built a gaming platform; top 0.3% League of Legends player</dd></div>
+  <div><dt>Music</dt><dd>guitarist with live concert experience; university carillon society</dd></div>
+  <div><dt>Athletics</dt><dd>stand-up paddleboarding, amateur boxing, 10+ pull-ups</dd></div>
+  <div><dt>Hardware</dt><dd>headphone amplifier, windshield-wiper controller, custom PC builds</dd></div>
+</dl>
 
 ## Links
 
@@ -190,71 +186,3 @@ Staff-level AI and backend infrastructure engineer with 6 years of experience an
 - **LeetCode:** [leetcode.com/mangoman](https://leetcode.com/u/mangoman/)
 - **Language Exchange:** [echinglish.weebly.com](https://echinglish.weebly.com/)
 - **Research Profile:** [behavior.isi.jhu.edu](http://behavior.isi.jhu.edu/people.html)
-
-<style>
-/* Resume: plain, document-style. Inherits PaperMod theme variables so
-   light/dark both work with no per-element overrides. No cards, gradients,
-   shadows, badges, or accent colors. */
-
-.download-button-top { text-align: center; margin: 0 0 1.5rem; }
-.download-btn-top {
-  display: inline-block;
-  color: var(--primary);
-  border: 1px solid var(--primary);
-  border-radius: 4px;
-  padding: 8px 18px;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.download-btn-top:hover { background: var(--primary); color: var(--theme) !important; }
-
-.resume-header { text-align: center; margin: 1rem 0 2rem; }
-.resume-header h1 { margin: 0 0 0.25rem; font-size: 2.4rem; }
-.resume-header .subtitle { margin: 0 0 1rem; color: var(--secondary); font-size: 1.1rem; font-weight: 400; }
-.resume-header .contact { margin: 0; color: var(--secondary); font-size: 0.95rem; line-height: 1.7; }
-.resume-header .contact a { color: var(--secondary); text-decoration: underline; }
-
-.resume-summary { line-height: 1.65; margin: 0 0 1rem; }
-.resume-summary p { margin: 0.5rem 0; }
-
-.post-content h2 {
-  margin: 2.25rem 0 1rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--border);
-  font-size: 1.45rem;
-}
-.post-content h3 { margin: 1.5rem 0 0.25rem; font-size: 1.15rem; }
-.post-content h4 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
-
-.job-meta,
-.entry-meta,
-.edu-meta { color: var(--secondary); font-size: 0.92rem; }
-.job-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0 0 0.5rem; }
-.job-meta .role { font-style: italic; }
-.entry-meta { font-style: italic; margin: 0 0 0.5rem; }
-.edu-meta { margin: 0 0 0.5rem; }
-
-.skills,
-.interests { line-height: 1.95; }
-
-.post-content ul { margin: 0.4rem 0; }
-.post-content li { margin: 0.25rem 0; line-height: 1.55; }
-
-@media (max-width: 768px) {
-  .resume-header h1 { font-size: 2rem; }
-  .job-meta { flex-direction: column; }
-}
-
-@media print {
-  .download-button-top,
-  .toc,
-  .breadcrumbs,
-  .post-meta,
-  .footer,
-  header.header,
-  .share-icons { display: none !important; }
-  .post-content h2 { break-after: avoid; }
-  a { color: #000 !important; text-decoration: none; }
-}
-</style>

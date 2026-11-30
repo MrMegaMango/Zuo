@@ -1,0 +1,33 @@
+{{- $directory := printf "%s#directory" site.Home.RelPermalink }}
+{{- if .IsHome }}{{ $directory = "#directory" }}{{ end }}
+{{- $nav := slice (dict "name" "Directory" "url" $directory) (dict "name" "Engineering notes" "url" (relref . "/posts")) (dict "name" "Résumé" "url" (relref . "/resume")) }}
+<header class="hq-header">
+    <div class="hq-shell hq-header-inner">
+        <a class="hq-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} home">
+            <span class="hq-mark" aria-hidden="true"></span>{{ site.Title }}
+        </a>
+        <nav class="hq-nav" aria-label="Main navigation">
+            {{ range $nav }}<a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+        </nav>
+        <div class="hq-header-tools">
+            <div class="hq-clock" hidden>
+                <span class="hq-clock-face" aria-hidden="true"></span>
+                <time data-hq-clock title="Pacific time"></time>
+            </div>
+            <button type="button" class="hq-theme" data-hq-theme-toggle aria-label="Change color theme" hidden>
+                <span aria-hidden="true"></span>
+            </button>
+            <details class="hq-mobile-menu">
+                <summary aria-label="Navigation menu"><span class="hq-menu-icon" aria-hidden="true"></span></summary>
+                <nav aria-label="Mobile navigation">
+                    <a href="{{ $directory }}">Directory</a>
+                    {{- range site.Data.rooms }}{{ with site.GetPage .page }}
+                    <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Title }}</a>
+                    {{- end }}{{ end }}
+                    {{- range after 1 $nav }}<a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
+                    {{- with site.GetPage "/offers" }}<a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}
+                </nav>
+            </details>
+        </div>
+    </div>
+</header>

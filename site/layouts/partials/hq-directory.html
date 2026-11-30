@@ -1,49 +1,16 @@
-{{- $rooms := slice
-  (dict "key" "studio" "number" "01" "name" "Project studio" "page" "/projects" "summary" "Apps for house hunting, car shopping, and piano practice.")
-  (dict "key" "lab" "number" "02" "name" "Research lab" "page" "/research" "summary" "Papers on cognitive modeling and behavioral biometrics.")
-  (dict "key" "office" "number" "03" "name" "Consulting office" "page" "/consulting" "summary" "Architecture audits and performance work for production AI.")
--}}
 <section class="hq-directory" id="directory" aria-labelledby="hq-directory-heading">
   <div class="hq-shell">
     <h2 class="hq-dir-heading" id="hq-directory-heading">Floor directory</h2>
     <div class="hq-dir-layout">
-      <nav class="hq-floor-plan" aria-label="Interactive floor plan">
-        <span class="hq-floor-north" aria-hidden="true">N</span>
-        <div class="hq-floor-building">
-          <div class="hq-floor-spine" aria-hidden="true"></div>
-          <div class="hq-floor-gallery" aria-hidden="true"><i class="hq-floor-stairs"></i></div>
-          {{ range $rooms }}
-            {{ $page := site.GetPage .page }}
-            <a class="hq-floor-room hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}" aria-label="{{ .name }}" title="{{ .name }}">
-              <span class="hq-floor-door" aria-hidden="true"></span>
-              {{ if eq .key "studio" }}
-                <i class="hq-floor-window hq-floor-window-n" aria-hidden="true"></i>
-                <i class="hq-floor-window hq-floor-window-w" aria-hidden="true"></i>
-                <i class="hq-floor-desk hq-floor-desk-one" aria-hidden="true"></i>
-                <i class="hq-floor-desk hq-floor-desk-two" aria-hidden="true"></i>
-                <i class="hq-floor-storage" aria-hidden="true"></i>
-              {{ else if eq .key "lab" }}
-                <i class="hq-floor-window hq-floor-window-n" aria-hidden="true"></i>
-                <i class="hq-floor-benches" aria-hidden="true"></i>
-                <i class="hq-floor-island" aria-hidden="true"></i>
-              {{ else }}
-                <i class="hq-floor-window hq-floor-window-e" aria-hidden="true"></i>
-                <i class="hq-floor-window hq-floor-window-s" aria-hidden="true"></i>
-                <i class="hq-floor-table" aria-hidden="true"><b></b><b></b><b></b></i>
-              {{ end }}
-              <span class="hq-floor-marker" aria-hidden="true"><span>{{ .number }}</span></span>
-            </a>
-          {{ end }}
-        </div>
-      </nav>
+      {{ partial "hq-floor-plan.html" (dict "current" "") }}
       <ul class="hq-dir-list">
-        {{ range $rooms }}
+        {{ range site.Data.rooms }}
           {{ $page := site.GetPage .page }}
           <li>
             <a class="hq-dir-row hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}">
               <span class="hq-dir-number" aria-hidden="true">{{ .number }}</span>
               <span class="hq-dir-details">
-                <span class="hq-dir-name">{{ .name }}</span>
+                <span class="hq-dir-name">{{ $page.Title }}</span>
                 <span class="hq-dir-summary">{{ .summary }}</span>
               </span>
               <span class="hq-dir-arrow" aria-hidden="true">→</span>

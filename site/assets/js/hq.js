@@ -57,3 +57,41 @@ document.addEventListener("keydown", (event) => {
         mobileMenu.querySelector("summary").focus();
     }
 });
+
+const contents = document.querySelector("[data-hq-contents]");
+if (contents) {
+    const desktop = window.matchMedia("(min-width: 921px)");
+    const startOpen = contents.open;
+    const links = Array.from(contents.querySelectorAll("a[href^='#']"));
+    const sections = links.map(link => ({
+        link,
+        heading: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+    })).filter(section => section.heading);
+    let current;
+    let pending = false;
+
+    function markCurrentSection() {
+        pending = false;
+        const readingLine = Math.min(window.innerHeight * 0.25, 160);
+        const next = sections.findLast(section => section.heading.getBoundingClientRect().top <= readingLine);
+        if (next === current) return;
+        if (current) current.link.removeAttribute("aria-current");
+        if (next) next.link.setAttribute("aria-current", "location");
+        current = next;
+    }
+
+    function adaptContents() {
+        contents.open = desktop.matches || startOpen;
+        markCurrentSection();
+    }
+
+    adaptContents();
+    desktop.addEventListener("change", adaptContents);
+    window.addEventListener("scroll", () => {
+        if (!pending && contents.open) {
+            pending = true;
+            window.requestAnimationFrame(markCurrentSection);
+        }
+    }, {passive: true});
+    contents.addEventListener("toggle", markCurrentSection);
+}

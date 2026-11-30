@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode | default "en-us" }}">
+<head>
+    {{ partial "head.html" . }}
+    <script>
+        try {
+            const theme = localStorage.getItem("pref-theme");
+            if (theme === "light" || theme === "dark") document.documentElement.dataset.hqTheme = theme;
+        } catch {}
+    </script>
+    {{- $css := slice (resources.Get "css/hq.css") (resources.Get "css/hq-directory.css") (resources.Get "css/hq-pages.css") (resources.Get "css/hq-content.css") (resources.Get "css/hq-archive.css") | resources.Concat "css/headquarter.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+    <link rel="preload" href="{{ "fonts/space-grotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+    {{- $js := resources.Get "js/hq.js" | minify | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</head>
+<body class="hq-page{{ if not .IsHome }} hq-interior{{ end }}" id="top">
+    <a class="hq-skip" href="#main">Skip to content</a>
+    {{ partial "hq-header.html" . }}
+    <main id="main" tabindex="-1">
+        {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "hq-footer.html" . }}
+    {{ partial "extend_footer.html" . }}
+</body>
+</html>

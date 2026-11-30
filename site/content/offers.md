@@ -1,5 +1,5 @@
 ---
-title: "Offers I Got"
+title: "Job offer archive"
 url: "/offers"
 summary: "Job offers I've received, organized by year."
 description: "125 offers across 8 years, from 2019 to 2026."

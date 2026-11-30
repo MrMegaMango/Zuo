@@ -1,0 +1,29 @@
+<nav class="hq-floor-plan" aria-label="Interactive floor plan">
+  <span class="hq-floor-north" aria-hidden="true">N</span>
+  <div class="hq-floor-building">
+    <div class="hq-floor-spine" aria-hidden="true"></div>
+    <div class="hq-floor-gallery" aria-hidden="true"><i class="hq-floor-stairs"></i></div>
+    {{ range site.Data.rooms }}
+      {{ $page := site.GetPage .page }}
+      <a class="hq-floor-room hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}" title="{{ $page.Title }}"{{ if eq .key $.current }} aria-current="page"{{ end }}>
+        <span class="hq-floor-door" aria-hidden="true"></span>
+        {{ if eq .key "studio" }}
+          <i class="hq-floor-window hq-floor-window-n" aria-hidden="true"></i>
+          <i class="hq-floor-window hq-floor-window-w" aria-hidden="true"></i>
+          <i class="hq-floor-desk hq-floor-desk-one" aria-hidden="true"></i>
+          <i class="hq-floor-desk hq-floor-desk-two" aria-hidden="true"></i>
+          <i class="hq-floor-storage" aria-hidden="true"></i>
+        {{ else if eq .key "lab" }}
+          <i class="hq-floor-window hq-floor-window-n" aria-hidden="true"></i>
+          <i class="hq-floor-benches" aria-hidden="true"></i>
+          <i class="hq-floor-island" aria-hidden="true"></i>
+        {{ else }}
+          <i class="hq-floor-window hq-floor-window-e" aria-hidden="true"></i>
+          <i class="hq-floor-window hq-floor-window-s" aria-hidden="true"></i>
+          <i class="hq-floor-table" aria-hidden="true"><b></b><b></b><b></b></i>
+        {{ end }}
+        <span class="hq-floor-marker" aria-hidden="true"><span>{{ .number }}</span></span>
+      </a>
+    {{ end }}
+  </div>
+</nav>
