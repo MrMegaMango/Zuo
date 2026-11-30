@@ -1,11 +1,21 @@
 ---
 title: "Research lab"
-summary: "Computational cognitive modeling at Johns Hopkins and behavioral biometrics with Unknot.id."
+summary: "Performance engineering at Samaya AI, cognitive modeling at Johns Hopkins, and behavioral biometrics with Unknot.id."
 hideMeta: true
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
 disableShare: true
 ---
+
+<section class="hq-publication">
+
+## Performance engineering at Samaya AI
+
+We cut P90 response time from 120 seconds to 24 and reduced monthly infrastructure costs by $100,000.
+
+[Engineering post (2025)]({{< relref "/posts/my-first-post" >}})
+
+</section>
 
 <section class="hq-publication">
 
