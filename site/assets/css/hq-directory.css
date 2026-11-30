@@ -1,5 +1,5 @@
 .hq-directory {
-  padding-block: clamp(2.5rem, 5.2vw, 4.75rem);
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
   scroll-margin-top: 1.5rem;
 }
 
@@ -77,7 +77,7 @@
 .hq-floor-plan {
   position: relative;
   min-width: 0;
-  min-height: 16rem;
+  min-height: 13.75rem;
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--hq-line);
@@ -89,26 +89,6 @@
     linear-gradient(90deg, rgba(174, 184, 166, .04) 1px, transparent 1px);
   background-size: 68px 68px, 68px 68px, 17px 17px, 17px 17px;
   background-position: center;
-}
-
-.hq-floor-north {
-  position: absolute;
-  right: 3.4%;
-  top: 6%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  color: #a9ada3;
-  font: 9px/1 var(--hq-mono, monospace);
-}
-
-.hq-floor-north::after {
-  content: "";
-  width: 7px;
-  height: 13px;
-  background: currentColor;
-  clip-path: polygon(50% 0, 100% 100%, 50% 73%, 0 100%);
 }
 
 .hq-floor-building {
@@ -364,9 +344,7 @@
   color: var(--room-label);
 }
 
-.hq-dir-details { display: grid; gap: .3rem; }
 .hq-dir-name { font-size: clamp(1.15rem, 1.65vw, 1.55rem); font-weight: 550; line-height: 1.15; letter-spacing: -.035em; }
-.hq-dir-summary { color: var(--hq-muted); font-size: .875rem; line-height: 1.45; }
 .hq-dir-arrow { color: var(--hq-muted); font-size: 1.25rem; transition: transform .18s, color .18s; }
 .hq-dir-row:is(:hover, :focus-visible) .hq-dir-arrow { color: var(--hq-accent); transform: translateX(3px); }
 

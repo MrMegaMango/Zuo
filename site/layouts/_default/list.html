@@ -1,22 +1,13 @@
 {{ define "main" }}
-{{- $items := union .RegularPages .Sections -}}
-{{- $paginator := .Paginate $items -}}
-{{- $count := len $items -}}
-{{- $unit := cond (eq $count 1) "entry" "entries" -}}
-{{- if or (eq .Section "posts") (and (gt $count 0) (eq (len (where $items "Section" "posts")) $count)) -}}
-    {{- $unit = cond (eq $count 1) "post" "posts" -}}
-{{- end -}}
+{{- $paginator := .Paginate (union .RegularPages .Sections) -}}
 <div class="hq-shell hq-archive">
-    {{ partial "hq-archive-header.html" (dict "page" . "count" $count "unit" $unit) }}
+    {{ partial "hq-archive-header.html" . }}
     {{ if $paginator.Pages }}
     <ul class="hq-archive-list">
         {{ range $paginator.Pages }}
         <li>
             <article class="hq-archive-entry">
-                <div class="hq-archive-meta">
-                    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>{{ end }}
-                    {{ if and .IsPage (gt .ReadingTime 0) }}<span>{{ .ReadingTime }} min read</span>{{ end }}
-                </div>
+                {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "Jan 2, 2006" }}</time>{{ end }}
                 <div class="hq-archive-copy">
                     <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}<span class="hq-arrow" aria-hidden="true"></span></a></h2>
                     {{ if not (.Param "hideSummary") }}

@@ -1,30 +1,3 @@
-const clock = document.querySelector("[data-hq-clock]");
-const clockFormat = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23",
-    timeZoneName: "short",
-});
-
-function updateClock() {
-    const now = new Date();
-    clock.dateTime = now.toISOString();
-    clock.textContent = clockFormat.format(now);
-}
-
-updateClock();
-clock.parentElement.hidden = false;
-let clockTimer = window.setInterval(updateClock, 1000);
-document.addEventListener("visibilitychange", () => {
-    window.clearInterval(clockTimer);
-    if (!document.hidden) {
-        updateClock();
-        clockTimer = window.setInterval(updateClock, 1000);
-    }
-});
-
 const root = document.documentElement;
 const themeToggle = document.querySelector("[data-hq-theme-toggle]");
 const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");

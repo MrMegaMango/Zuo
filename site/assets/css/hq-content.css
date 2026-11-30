@@ -159,7 +159,6 @@
 .hq-content--article,
 .hq-content--resume { max-width: 76ch; }
 .hq-content--article img { border: 1px solid var(--hq-line); }
-.hq-content--article p:has(> small) { margin-top: -.9rem; }
 
 .hq-content .resume-header {
     display: grid;

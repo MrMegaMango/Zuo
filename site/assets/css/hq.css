@@ -61,11 +61,11 @@
     color: #f4f1e9;
     border-bottom: 1px solid #393c37;
 }
-.hq-header-inner, .hq-header-tools, .hq-nav, .hq-brand, .hq-foot-brand, .hq-clock {
+.hq-header-inner, .hq-header-tools, .hq-nav, .hq-brand, .hq-foot-brand {
     display: flex;
     align-items: center;
 }
-.hq-header-inner { min-height: 72px; gap: clamp(18px, 4vw, 68px); }
+.hq-header-inner { min-height: 72px; gap: clamp(18px, 2.6vw, 42px); }
 .hq-brand, .hq-foot-brand {
     gap: 12px;
     white-space: nowrap;
@@ -99,33 +99,6 @@
 .hq-nav a { padding-block: 12px; }
 .hq-nav a:hover, .hq-mobile-menu nav a:hover { color: var(--hq-orange); }
 .hq-header-tools { gap: 16px; }
-.hq-clock {
-    gap: 9px;
-    white-space: nowrap;
-    border-left: 1px solid #43453f;
-    padding-left: clamp(16px, 2.2vw, 32px);
-    color: #d8dad3;
-    font: 11px/1.2 var(--hq-mono);
-    letter-spacing: .035em;
-    font-variant-numeric: tabular-nums;
-}
-.hq-clock-face {
-    position: relative;
-    width: 14px;
-    height: 14px;
-    border: 1px solid #c6c8be;
-    border-radius: 50%;
-}
-.hq-clock-face::after {
-    content: "";
-    position: absolute;
-    width: 4px;
-    height: 5px;
-    left: 5px;
-    top: 2px;
-    border: solid currentColor;
-    border-width: 0 0 1px 1px;
-}
 .hq-theme, .hq-mobile-menu summary {
     width: 39px;
     height: 39px;
@@ -191,7 +164,7 @@
     background: repeating-linear-gradient(90deg, #ebeae2 0 1px, transparent 1px 14px);
 }
 .hq-hero-inner {
-    min-height: clamp(478px, 39vw, 620px);
+    min-height: clamp(395px, 34vw, 540px);
     display: flex;
     align-items: center;
     position: relative;
@@ -206,14 +179,6 @@
     letter-spacing: -.067em;
 }
 .hq-hero h1 span { display: block; }
-.hq-intro {
-    max-width: 415px;
-    margin: 25px 0 0;
-    color: #d8dce0;
-    font: 400 clamp(16px, 1.2vw, 19px)/1.48 "Space Grotesk", system-ui, sans-serif;
-    letter-spacing: -.015em;
-    text-wrap: pretty;
-}
 .hq-hero-actions { display: flex; align-items: center; gap: 27px; flex-wrap: wrap; margin-top: 29px; }
 .hq-cta, .hq-hero-secondary, .hq-text-link {
     display: inline-flex;
@@ -274,7 +239,7 @@
     font-weight: 500;
     letter-spacing: -.03em;
 }
-.hq-note-row time { color: var(--hq-muted); font: 11px/1.5 var(--hq-mono); letter-spacing: .04em; text-transform: uppercase; }
+.hq-note-row time { color: var(--hq-muted); font-size: 15px; font-weight: 400; letter-spacing: normal; }
 .hq-footer { border-top: 1px solid var(--hq-line); }
 .hq-desk-note { border-bottom: 1px solid var(--hq-line); }
 .hq-desk-note summary {
@@ -306,7 +271,6 @@
     .hq-header-inner { min-height: 64px; }
     .hq-nav { display: none; }
     .hq-header-tools { margin-left: auto; gap: 5px; }
-    .hq-clock { border: 0; padding-left: 0; margin-right: 5px; }
     .hq-mobile-menu { display: block; }
     .hq-hero-photo { object-position: 65% center; }
     .hq-hero::before { background: linear-gradient(90deg, #101519dc 0%, #10151972 56%, #0e141916 100%); }
@@ -317,18 +281,15 @@
     .hq-header-inner { min-height: 60px; gap: 4px; }
     .hq-brand { font-size: 18px; gap: 8px; }
     .hq-mark { width: 27px; height: 27px; }
-    .hq-clock { font-size: 10px; letter-spacing: -.03em; gap: 5px; }
-    .hq-clock-face { display: none; }
-    .hq-theme, .hq-mobile-menu summary { width: 34px; height: 40px; }
+    .hq-theme, .hq-mobile-menu summary { width: 44px; height: 44px; }
     .hq-header-tools { gap: 1px; }
-    .hq-hero-inner { min-height: 475px; padding-block: 125px 55px; }
+    .hq-hero-inner { min-height: 365px; padding-block: 90px 40px; }
     .hq-hero-photo { object-position: 76% center; }
     .hq-hero::before {
         background: linear-gradient(0deg, #10161bf5 0%, #10161be3 25%, #10161b8c 55%, #10161b12 94%),
                     linear-gradient(90deg, #11171b62, transparent 86%);
     }
     .hq-hero h1 { font-size: clamp(49px, 14vw, 76px); line-height: .95; }
-    .hq-intro { margin-top: 17px; max-width: 330px; font-size: 16px; }
     .hq-hero-actions { margin-top: 21px; gap: 20px; }
     .hq-cta, .hq-hero-secondary { font-size: 13px; }
     .hq-hero .hq-cta { padding: 12px 14px; }
@@ -339,6 +300,5 @@
     .hq-footer nav { gap: 6px 16px; }
 }
 @media (max-width: 366px) {
-    .hq-clock { display: none; }
     .hq-hero-actions { gap: 16px; }
 }

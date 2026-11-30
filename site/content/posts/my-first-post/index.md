@@ -2,7 +2,7 @@
 date = '2025-02-25T22:05:54Z'
 draft = false
 title = 'How We Accelerated Samaya AI by 80% and Saved Millions in Infrastructure Costs'
-description = "A deep dive into our performance optimization journey: from 2-minute response times to lightning-fast AI interactions"
+description = "P90 response time fell from 120 seconds to 24 after changes to Redis and document retrieval."
 tags = ["AI infra", "performance", "optimization", "golang", "python"]
 categories = ["blog"]
 ShowToc = true
@@ -10,7 +10,7 @@ TocOpen = false
 [cover]
 image = "slowest-query.png"
 alt = "Slowest query of the day"
-caption = "Our production query dashboard, sorted by response time - the starting point of our optimization journey"
+hiddenInSingle = true
 relative = true
 +++
 
@@ -40,7 +40,6 @@ I replaced our limited monitoring with a comprehensive observability stack:
 This self-hosted solution on Kubernetes gave us the flexibility to perform complex queries, create custom dashboards, and gain insights that weren't possible with off-the-shelf solutions.
 
 ![Initial monitoring setup](initial-setup.png)
-<p style="text-align: center;"><small><em>struggling to get meaningful insights using tools like Amplitude</em></small></p>
 
 ### The Power of Distributed Tracing
 

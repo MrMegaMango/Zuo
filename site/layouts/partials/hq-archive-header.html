@@ -1,30 +1,15 @@
-{{- $page := .page -}}
-{{ partial "hq-breadcrumbs.html" $page }}
 <header class="hq-archive-heading">
-    <div>
-        <h1 class="hq-page-heading">{{ $page.Title }}</h1>
-        {{ with $page.Description }}<p class="hq-archive-description">{{ . | markdownify }}</p>{{ end }}
-    </div>
-    {{ with $page.OutputFormats.Get "rss" }}
-    <a class="hq-archive-feed" href="{{ .RelPermalink }}" aria-label="{{ $page.Title }} RSS feed">
-        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/>
-            <circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/>
-        </svg>
-        RSS feed
-    </a>
-    {{ end }}
+    <h1 class="hq-page-heading">{{ .Title }}</h1>
+    {{ with .Description }}<p class="hq-archive-description">{{ . | markdownify }}</p>{{ end }}
 </header>
-{{ with $page.Content }}<div class="hq-archive-intro">{{ . }}</div>{{ end }}
-<div class="hq-archive-toolbar">
-    <nav aria-label="Browse engineering notes" class="hq-archive-nav">
-        {{- range $path := slice "/posts" "/tags" "/categories" }}
-            {{- with site.GetPage $path }}
-                {{- $samePage := eq $page.RelPermalink .RelPermalink }}
-                {{- $sameTaxonomy := and (eq $page.Kind "term") (eq $page.Type .Type) }}
-                <a href="{{ .RelPermalink }}"{{ if $samePage }} aria-current="page"{{ else if $sameTaxonomy }} aria-current="location"{{ end }}>{{ if eq $path "/posts" }}All posts{{ else }}{{ .Title }}{{ end }}</a>
-            {{- end }}
+{{ with .Content }}<div class="hq-archive-intro">{{ . }}</div>{{ end }}
+{{- $page := . }}
+<nav aria-label="Browse engineering notes" class="hq-archive-nav">
+    {{- range $path := slice "/posts" "/tags" "/categories" }}
+        {{- with site.GetPage $path }}
+            {{- $samePage := eq $page.RelPermalink .RelPermalink }}
+            {{- $sameTaxonomy := and (eq $page.Kind "term") (eq $page.Type .Type) }}
+            <a href="{{ .RelPermalink }}"{{ if $samePage }} aria-current="page"{{ else if $sameTaxonomy }} aria-current="location"{{ end }}>{{ if eq $path "/posts" }}All posts{{ else }}{{ .Title }}{{ end }}</a>
         {{- end }}
-    </nav>
-    <span class="hq-archive-count">{{ .count }} {{ .unit }}</span>
-</div>
+    {{- end }}
+</nav>

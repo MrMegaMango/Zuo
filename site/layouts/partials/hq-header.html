@@ -10,10 +10,6 @@
             {{ range $nav }}<a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a>{{ end }}
         </nav>
         <div class="hq-header-tools">
-            <div class="hq-clock" hidden>
-                <span class="hq-clock-face" aria-hidden="true"></span>
-                <time data-hq-clock title="Pacific time"></time>
-            </div>
             <button type="button" class="hq-theme" data-hq-theme-toggle aria-label="Change color theme" hidden>
                 <span aria-hidden="true"></span>
             </button>

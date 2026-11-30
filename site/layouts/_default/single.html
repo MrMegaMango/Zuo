@@ -5,17 +5,19 @@
 <article class="hq-entry{{ if $isNote }} hq-entry-note{{ end }}{{ if $withToc }} hq-entry-long{{ end }}">
     <header class="hq-entry-head{{ if $room }} hq-room-head{{ end }}">
         <div class="hq-shell">
-            {{ partial "hq-breadcrumbs.html" . }}
+            {{- with .Parent }}{{ if not .IsHome }}
+            <a class="hq-parent-link" href="{{ .RelPermalink }}" rel="up"><span aria-hidden="true">←</span> {{ .LinkTitle }}</a>
+            {{- end }}{{ end }}
             <div class="hq-heading-layout">
                 <div class="hq-heading-copy">
                     <h1 class="hq-page-heading">{{ .Title }}</h1>
                     {{- if $isNote }}
                     <p class="hq-byline">
                         {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time><span aria-hidden="true">·</span>{{ end }}
-                        {{ partial "author.html" . }}<span aria-hidden="true">·</span>{{ .ReadingTime }} min read
+                        {{ partial "author.html" . }}
                     </p>
-                    {{- else if or $room (eq .Path "/offers") }}
-                    <p class="hq-heading-deck">{{ if eq .Path "/offers" }}{{ .Description }}{{ else }}{{ .Params.summary }}{{ end }}</p>
+                    {{- else if eq .Path "/offers" }}
+                    <p class="hq-heading-deck">{{ .Description }}</p>
                     {{- end }}
                 </div>
                 {{- with $room }}
@@ -23,7 +25,7 @@
                     {{ partial "hq-floor-plan.html" (dict "current" (index . 0).key) }}
                     <nav class="hq-room-tabs" aria-label="Rooms">
                         {{- range site.Data.rooms }}{{ $page := site.GetPage .page }}
-                        <a class="hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}"{{ if eq $page $ }} aria-current="page"{{ end }}><span>{{ .number }}</span> {{ .short }}</a>
+                        <a class="hq-floor-{{ .key }}" href="{{ $page.RelPermalink }}"{{ if eq $page $ }} aria-current="page"{{ end }}>{{ .short }}</a>
                         {{- end }}
                     </nav>
                 </div>
@@ -42,7 +44,6 @@
         {{- end }}
         <div class="hq-entry-flow">
             {{- if $isNote }}
-            {{- with .Description }}<p class="hq-article-deck">{{ . }}</p>{{ end }}
             {{- $hideCover := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
             {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $hideCover) }}
             {{- end }}

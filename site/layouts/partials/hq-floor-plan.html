@@ -1,5 +1,4 @@
 <nav class="hq-floor-plan" aria-label="Interactive floor plan">
-  <span class="hq-floor-north" aria-hidden="true">N</span>
   <div class="hq-floor-building">
     <div class="hq-floor-spine" aria-hidden="true"></div>
     <div class="hq-floor-gallery" aria-hidden="true"><i class="hq-floor-stairs"></i></div>
@@ -22,7 +21,7 @@
           <i class="hq-floor-window hq-floor-window-s" aria-hidden="true"></i>
           <i class="hq-floor-table" aria-hidden="true"><b></b><b></b><b></b></i>
         {{ end }}
-        <span class="hq-floor-marker" aria-hidden="true"><span>{{ .number }}</span></span>
+        <span class="hq-floor-marker" aria-hidden="true"><span>{{ if $.current }}{{ .short }}{{ else }}{{ .number }}{{ end }}</span></span>
       </a>
     {{ end }}
   </div>
