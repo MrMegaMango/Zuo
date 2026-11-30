@@ -1,6 +1,6 @@
 baseURL = 'https://zuohq.com/'
 languageCode = 'en-us'
-title = "Zuo's personal blog"
+title = "Zuo HeadQuarter"
 theme = 'PaperMod'
 
 enableRobotsTXT = true
