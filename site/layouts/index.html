@@ -1,5 +1,6 @@
 {{ define "main" }}
 <section class="hq-hero" aria-labelledby="hq-title">
+    {{- /* Photo: Gankbank789, CC0. https://commons.wikimedia.org/wiki/File:Geisel_Library_at_Night.jpg */ -}}
     {{- $hero := resources.Get "images/hq-exterior.webp" }}
     {{- $compact := $hero.Resize "1280x webp q84" }}
     <img class="hq-hero-photo" src="{{ $hero.RelPermalink }}" srcset="{{ $compact.RelPermalink }} 1280w, {{ $hero.RelPermalink }} {{ $hero.Width }}w" sizes="(max-width: 1120px) 1120px, 100vw" width="{{ $hero.Width }}" height="{{ $hero.Height }}" fetchpriority="high" alt="">
@@ -13,9 +14,6 @@
                 <a class="hq-hero-secondary" href="{{ relref . "/consulting" }}#working-together">Get in touch <span class="hq-arrow" aria-hidden="true"></span></a>
             </div>
         </div>
-        <a class="hq-photo-credit" href="https://commons.wikimedia.org/wiki/File:Geisel_Library_at_Night.jpg" aria-label="Photograph of Geisel Library, San Diego, by Gankbank789">
-            <span class="hq-frame" aria-hidden="true"></span>Geisel Library, San Diego
-        </a>
     </div>
 </section>
 {{ partial "hq-directory.html" . }}
