@@ -198,17 +198,6 @@
     padding-block: 56px 70px;
 }
 .hq-hero-content { max-width: 670px; }
-.hq-kicker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 24px;
-    color: #f5b293;
-    font: 500 11px/1.3 var(--hq-mono);
-    letter-spacing: .15em;
-    text-transform: uppercase;
-}
-.hq-kicker span { display: block; width: 29px; height: 2px; background: var(--hq-orange); }
 .hq-hero h1 {
     margin: 0;
     font-size: clamp(76px, 7.35vw, 122px);
@@ -338,7 +327,6 @@
         background: linear-gradient(0deg, #10161bf5 0%, #10161be3 25%, #10161b8c 55%, #10161b12 94%),
                     linear-gradient(90deg, #11171b62, transparent 86%);
     }
-    .hq-kicker { margin-bottom: 18px; font-size: 10px; }
     .hq-hero h1 { font-size: clamp(49px, 14vw, 76px); line-height: .95; }
     .hq-intro { margin-top: 17px; max-width: 330px; font-size: 16px; }
     .hq-hero-actions { margin-top: 21px; gap: 20px; }
