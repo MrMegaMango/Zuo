@@ -16,6 +16,6 @@
         {"source": "/portfolio/:path(.*)?", "destination": "https://zuo-svelte.vercel.app/:path", "permanent": false},
         {"source": "/property-tax/:path(.*)?", "destination": "https://property-tax-lookup-zuo.vercel.app/:path", "permanent": false},
         {"source": "/yumoo/:path(.*)?", "destination": "https://yumoo.vercel.app/:path", "permanent": false},
-        {"source": "/zuo-tv-home/:path(.*)?", "destination": "https://zuo-tv-home.vercel.app/:path", "permanent": false}
+        {"source": "/zuo-tv-home/:path(.*)?", "destination": "https://tv.zuohq.com/:path", "permanent": false}
     ]
 }
